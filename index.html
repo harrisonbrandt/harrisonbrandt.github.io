@@ -15,8 +15,6 @@
       --text-secondary: #6e6e73;
       --text-muted: #8e8e93;
       --border: #ededef;
-      --dock-item: #f4f4f6;
-      --dock-hover: #e8e8ec;
     }
 
     * {
@@ -34,7 +32,7 @@
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      padding: 40px 20px 120px;
+      padding: 48px 20px;
       line-height: 1.6;
     }
 
@@ -44,7 +42,7 @@
       background: var(--bg-sheet);
       border-radius: 20px;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.035);
-      padding: 80px 40px 96px;
+      padding: 80px 40px 84px;
     }
 
     .container {
@@ -87,10 +85,23 @@
       line-height: 1.55;
     }
 
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .contact-sep {
+      color: #d4d4d8;
+      font-size: 13px;
+      user-select: none;
+    }
+
     .action-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
@@ -116,8 +127,7 @@
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
       gap: 64px;
-      padding: 56px 0;
-      border-bottom: 1px solid var(--border);
+      padding-top: 56px;
     }
 
     .section-title {
@@ -173,133 +183,12 @@
       background: #d4d4d8;
     }
 
-    /* Portfolio / Selected Work */
-    .portfolio {
-      padding-top: 56px;
-    }
-
-    .portfolio-sub {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: -10px;
-      margin-bottom: 28px;
-    }
-
-    .work-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .work-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .work-card:hover {
-      border-color: #d2d2d7;
-      transform: translateY(-2px);
-    }
-
-    .work-tag {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .work-card h3 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .work-card p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    /* Floating Bottom Dock */
-    .dock-wrapper {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-    }
-
-    .dock {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 10px 12px;
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
-    }
-
-    .dock a {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: var(--dock-item);
-      color: #52525b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      position: relative;
-      transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
-    }
-
-    .dock a:hover {
-      background: var(--dock-hover);
-      color: var(--text-primary);
-      transform: translateY(-2px);
-    }
-
-    .dock a svg {
-      width: 19px;
-      height: 19px;
-      stroke-width: 1.75;
-    }
-
-    /* Tooltip on Dock Hover */
-    .dock a::after {
-      content: attr(data-label);
-      position: absolute;
-      bottom: 52px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #18181b;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
-
-    .dock a:hover::after {
-      opacity: 1;
-    }
-
     @media (max-width: 720px) {
       body {
-        padding: 16px 12px 110px;
+        padding: 16px 12px;
       }
       .sheet {
-        padding: 48px 24px 64px;
+        padding: 48px 24px 56px;
       }
       .hero {
         flex-direction: column;
@@ -313,12 +202,12 @@
       .hero-text h1 {
         font-size: 28px;
       }
+      .contact-links {
+        justify-content: center;
+      }
       .split-grid {
         grid-template-columns: 1fr;
         gap: 44px;
-      }
-      .work-grid {
-        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -330,16 +219,21 @@
 
       <!-- Hero -->
       <section class="hero">
-        <!-- Replace src with your actual headshot file in your repo -->
         <img src="headshot.jpg" alt="Harrison Brandt" class="avatar" />
         <div class="hero-text">
           <h1>Hello, I am Harrison.</h1>
           <p>
-            Looking for a summer internship for 2027. Focused on technology and operations.
+            Eagle Scout. Student. Athlete. <br> Looking for a summer internship for 2027.
           </p>
-          <a href="mailto:harrisonbrandt3@gmail.com" class="action-link">
-            Contact me <span>↗</span>
-          </a>
+          <div class="contact-links">
+            <a href="mailto:harrisonbrandt3@gmail.com" class="action-link">harrisonbrandt3@gmail.com</a>
+            <span class="contact-sep">•</span>
+            <a href="tel:7084994920" class="action-link">708-499-4920</a>
+            <span class="contact-sep">•</span>
+            <a href="https://www.linkedin.com/in/harrisonbrandt" target="_blank" rel="noopener" class="action-link">
+              LinkedIn <span>↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -348,7 +242,7 @@
         <div class="about">
           <h2 class="section-title">About me</h2>
           <p>
-            I am a B.S. candidate in Industrial Engineering at the University of Iowa. I am also a 2nd year Team Captain of the Iowa Men's Gymnastics team, serving as the operations planner and recruitment chair.
+            I am a B.S. candidate in Industrial Engineering and student athlete at the University of Iowa. I serve as a 2nd year Team Captain of the Iowa Men's Gymnastics team concerning operations planning and recruitment. In my free time I love to learn about AI implimentations for my daily life and work with refining software.
           </p>
 
           <a href="resume.pdf" target="_blank" rel="noopener" class="action-link">
@@ -380,64 +274,8 @@
         </div>
       </section>
 
-      <!-- Selected Work -->
-      <section class="portfolio" id="work">
-        <h2 class="section-title">Selected work</h2>
-        <p class="portfolio-sub">Systems, process engineering, and web builds.</p>
-
-        <div class="work-grid">
-          <div class="work-card">
-            <span class="work-tag">Operations & Lean • Six Sigma White Belt</span>
-            <h3>Warehouse & Estimating Workflows</h3>
-            <p>Applied Lean principles and data management to streamline receiving workflows at Brownells, and built commercial bid packages using On-Screen Takeoff and QuickBid at RG Construction.</p>
-          </div>
-
-          <div class="work-card">
-            <span class="work-tag">Web Systems • HTML / CSS / JS</span>
-            <h3>Iowa GymACT Roster Platform</h3>
-            <p>Designed and built a collegiate athletic roster web application for the University of Iowa Men's Gymnastics program.</p>
-          </div>
-
-          <div class="work-card">
-            <span class="work-tag">Human Factors Engineering</span>
-            <h3>ML-Assisted Appliance Interface</h3>
-            <p>Redesigned residential washing machine controls to reduce cognitive load and interface overengineering through predictive cycle selection.</p>
-          </div>
-
-          <div class="work-card">
-            <span class="work-tag">Data & Automation • SQL / VBA / Python</span>
-            <h3>Process & Database Tooling</h3>
-            <p>Built relational database queries, automated Excel VBA macros, and statistical process control models for operational decision-making.</p>
-          </div>
-        </div>
-      </section>
-
     </div>
   </main>
-
-  <!-- Floating Bottom Dock -->
-  <nav class="dock-wrapper" aria-label="Quick navigation">
-    <div class="dock">
-      <a href="#top" data-label="Home" aria-label="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
-      </a>
-      <a href="#about" data-label="About" aria-label="About">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-      </a>
-      <a href="#experience" data-label="Experience" aria-label="Experience">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      </a>
-      <a href="#work" data-label="Work" aria-label="Work">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      </a>
-      <a href="resume.pdf" target="_blank" rel="noopener" data-label="Resume" aria-label="Resume">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
-      </a>
-      <a href="mailto:harrisonbrandt3@gmail.com" data-label="Email" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-      </a>
-    </div>
-  </nav>
 
 </body>
 </html>
